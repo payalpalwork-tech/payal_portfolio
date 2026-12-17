@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { profile } from "@/lib/content";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#work", label: "Work" },
-  { href: "#expertise", label: "Expertise" },
-  { href: "#experience", label: "Experience" },
+  { href: "/#about", label: "About" },
+  { href: "/#work", label: "Work" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#skills", label: "Skills" },
 ];
 
 export default function Nav() {
@@ -24,7 +24,7 @@ export default function Nav() {
   return (
     <header className={`nav ${scrolled ? "nav--scrolled" : ""} ${open ? "nav--open" : ""}`}>
       <div className="nav__inner container">
-        <a href="#top" className="nav__brand" onClick={() => setOpen(false)}>
+        <a href="/" className="nav__brand" onClick={() => setOpen(false)}>
           {profile.name}
           <span className="nav__dot" aria-hidden />
         </a>
@@ -35,7 +35,7 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
-          <a href="#contact" className="btn btn--small" onClick={() => setOpen(false)}>
+          <a href="/#contact" className="btn btn--small" onClick={() => setOpen(false)}>
             Get in touch
           </a>
         </nav>

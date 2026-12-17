@@ -1,6 +1,8 @@
+import Link from "next/link";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import WorkArt from "@/components/WorkArt";
+import Footer from "@/components/Footer";
 import {
   profile,
   works,
@@ -9,6 +11,13 @@ import {
   experience,
   education,
   certifications,
+  internships,
+  academicProjects,
+  symposiums,
+  skills,
+  languages,
+  values,
+  interests,
 } from "@/lib/content";
 
 const pad = (n: number) => `/${String(n).padStart(2, "0")}`;
@@ -22,7 +31,7 @@ export default function Home() {
         {/* ── Hero ───────────────────────────────────── */}
         <section className="hero container">
           <div className="hero__meta">
-            <span className="eyebrow">{profile.role}</span>
+            <span className="eyebrow">{profile.titles.join(" · ")}</span>
             <span className="eyebrow">
               <span className="pulse" aria-hidden /> {profile.location}
             </span>
@@ -49,8 +58,8 @@ export default function Home() {
           <div className="marquee__track">
             {[0, 1].map((k) => (
               <span key={k}>
-                Installation · Testing · Commissioning · Design review · Single-line diagrams ·
-                Earthing & lightning protection · MTO & BOQ · SAT · As-built handover ·{" "}
+                Installation · Testing · Commissioning · Motor control · Embedded systems ·
+                Solar PV · Single-line diagrams · Earthing & lightning protection · SAT · As-built handover ·{" "}
               </span>
             ))}
           </div>
@@ -64,7 +73,7 @@ export default function Home() {
           </Reveal>
           <Reveal className="stats" delay={160}>
             <div><strong>3</strong><span>offshore wellhead platforms</span></div>
-            <div><strong>2018</strong><span>engineering since</span></div>
+            <div><strong>8</strong><span>research & academic projects</span></div>
             <div><strong>MSc</strong><span>University of Nottingham</span></div>
           </Reveal>
         </section>
@@ -80,22 +89,22 @@ export default function Home() {
 
           <div className="works">
             {works.map((w, i) => (
-              <Reveal as="article" key={w.title} className="work" delay={(i % 2) * 120}>
-                <div className="work__media">
-                  <WorkArt kind={w.art} />
-                  <span className="work__tag">{w.category}</span>
-                </div>
-                <div className="work__body">
-                  <div className="work__row">
-                    <h3>{w.title}</h3>
-                    <span className="work__year">{w.year}</span>
+              <Reveal as="article" key={w.slug} className="work" delay={(i % 2) * 120}>
+                <Link href={`/work/${w.slug}`} className="work__link">
+                  <div className="work__media">
+                    <WorkArt kind={w.art} />
+                    <span className="work__tag">{w.category}</span>
+                    <span className="work__open" aria-hidden>View project ↗</span>
                   </div>
-                  <p className="work__client">{w.client}</p>
-                  <p className="work__summary">{w.summary}</p>
-                  <ul className="work__points">
-                    {w.points.map((p) => <li key={p}>{p}</li>)}
-                  </ul>
-                </div>
+                  <div className="work__body">
+                    <div className="work__row">
+                      <h3>{w.title}</h3>
+                      <span className="work__year">{w.period}</span>
+                    </div>
+                    <p className="work__client">{w.client}</p>
+                    <p className="work__summary">{w.highlights[0]}.</p>
+                  </div>
+                </Link>
               </Reveal>
             ))}
           </div>
@@ -182,11 +191,117 @@ export default function Home() {
               </ul>
             </Reveal>
           </div>
+
+          <Reveal className="sub">
+            <span className="label">Internships & industrial visits</span>
+            <ul className="rows">
+              {internships.map((x) => (
+                <li key={x.org + x.period}>
+                  <span className="rows__main">{x.org}</span>
+                  <span className="rows__detail">{x.detail}</span>
+                  <span className="rows__period">{x.period}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </section>
+
+        {/* ── Research & academic projects ───────────── */}
+        <section id="research" className="section container">
+          <div className="section__head">
+            <Reveal className="label">{pad(6)} — Research</Reveal>
+            <Reveal as="h2" className="h2" delay={80}>
+              Academic <em>projects</em>
+            </Reveal>
+          </div>
+
+          <ol className="projects">
+            {academicProjects.map((p, i) => (
+              <Reveal as="li" key={p.title} className="projects__row" delay={i * 40}>
+                <span className="projects__num">{pad(i + 1)}</span>
+                <span className="projects__title">{p.title}</span>
+                <span className="projects__place">{p.place}</span>
+                <span className="projects__period">{p.period}</span>
+              </Reveal>
+            ))}
+          </ol>
+
+          <Reveal className="sub">
+            <span className="label">Symposiums & short courses</span>
+            <ul className="certs certs--cols">
+              {symposiums.map((s) => <li key={s}>{s}</li>)}
+            </ul>
+          </Reveal>
+        </section>
+
+        {/* ── Skills ─────────────────────────────────── */}
+        <section id="skills" className="section container">
+          <div className="section__head">
+            <Reveal className="label">{pad(7)} — Skills</Reveal>
+            <Reveal as="h2" className="h2" delay={80}>
+              The <em>toolkit</em>
+            </Reveal>
+          </div>
+
+          <div className="cards cards--compact">
+            {skills.technical.map((s, i) => (
+              <Reveal key={s.title} className="card" delay={i * 80}>
+                <span className="card__num">{pad(i + 1)}</span>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="toolkit">
+            <Reveal className="toolkit__col">
+              <span className="label">Software</span>
+              <ul className="tags">
+                {skills.software.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </Reveal>
+            <Reveal className="toolkit__col" delay={100}>
+              <span className="label">Ways of working</span>
+              <ul className="tags tags--plain">
+                {skills.soft.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </Reveal>
+            <Reveal className="toolkit__col" delay={200}>
+              <span className="label">Languages</span>
+              <ul className="langs">
+                {languages.map((l) => (
+                  <li key={l.name}><span>{l.name}</span><span className="muted">{l.level}</span></li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── Beyond engineering ─────────────────────── */}
+        <section className="section container beyond">
+          <Reveal className="label">{pad(8)} — Beyond engineering</Reveal>
+          <div className="beyond__grid">
+            <Reveal as="p" className="beyond__text" delay={80}>
+              {interests.body}
+            </Reveal>
+            <Reveal className="beyond__side" delay={160}>
+              <ul className="certs">
+                {values.map((v) => <li key={v}>{v}</li>)}
+              </ul>
+              <div className="beyond__links">
+                {interests.links.map((l) => (
+                  <a key={l.href} href={l.href} className="link-arrow" target="_blank" rel="noopener">
+                    {l.label} · {l.handle}
+                  </a>
+                ))}
+              </div>
+            </Reveal>
+          </div>
         </section>
 
         {/* ── Contact CTA ────────────────────────────── */}
         <section id="contact" className="cta container">
-          <Reveal className="label">{pad(6)} — Contact</Reveal>
+          <Reveal className="label">{pad(9)} — Contact</Reveal>
           <Reveal as="h2" className="cta__title" delay={80}>
             Let&apos;s build something <em>that lasts.</em>
           </Reveal>
@@ -200,11 +315,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer container">
-        <span>© {new Date().getFullYear()} {profile.name}</span>
-        <span>{profile.location} · {profile.status}</span>
-        <a href="#top">Back to top ↑</a>
-      </footer>
+      <Footer />
     </>
   );
 }
