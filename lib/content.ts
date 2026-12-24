@@ -77,6 +77,15 @@ export const works: Work[] = [
         ],
       },
       {
+        heading: "Quality & procurement",
+        items: [
+          "Prepared standard operating procedures (SOPs)",
+          "Tracked non-conformance material reports (NCMRs) through to closure",
+          "Tracked purchase requisitions with buyers and the procurement team",
+          "Verified packmaps",
+        ],
+      },
+      {
         heading: "Pre-commissioning & handover",
         items: [
           "Prepared pre-commissioning procedures before activities began",
@@ -378,8 +387,14 @@ export const experience = [
   { role: "Junior Engineer (Solar PV)", org: "Kunthu Solar, Vadodara", period: "Jan 2024 – Apr 2024" },
   { role: "Junior Research Fellow", org: "IIT Gandhinagar (ISRO-funded)", period: "Sep 2022 – May 2023" },
   { role: "Project Coordinator", org: "Haebix, Noida", period: "Jun 2021 – Sep 2022" },
-  { role: "Electrical Engineer", org: "Larsen & Toubro Hydrocarbon Engineering", period: "Aug 2018 – Jun 2021" },
-];
+  {
+    role: "Electrical Engineer",
+    org: "Larsen & Toubro Hydrocarbon Engineering",
+    period: "Aug 2018 – Jun 2021",
+    detail:
+      "Prepared SOPs, tracked non-conformance material reports (NCMRs) and purchase requisitions, and verified packmaps.",
+  },
+] as { role: string; org: string; period: string; detail?: string }[];
 
 export const education = [
   {

@@ -169,6 +169,7 @@ export default function Home() {
                 <span className="timeline__period">{x.period}</span>
                 <span className="timeline__role">{x.role}</span>
                 <span className="timeline__org">{x.org}</span>
+                {x.detail && <span className="timeline__detail">{x.detail}</span>}
               </Reveal>
             ))}
           </ul>

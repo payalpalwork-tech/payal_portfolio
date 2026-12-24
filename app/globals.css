@@ -809,8 +809,16 @@ em {
   text-align: right;
 }
 
+.timeline__detail {
+  grid-column: 2 / -1;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 @media (max-width: 820px) {
   .timeline__row { grid-template-columns: 1fr; gap: 6px; }
+  .timeline__detail { grid-column: auto; }
   .timeline__org { text-align: left; }
 }
 
